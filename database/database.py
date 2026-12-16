@@ -142,3 +142,50 @@ def save_alerts(alerts):
 
     finally:
         connection.close()
+def get_all_alerts():
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.execute("""
+            SELECT id, alert_type, source_ip,
+                   failed_attempts, severity, description
+            FROM alerts
+            ORDER BY id DESC
+        """)
+
+        columns = [description[0] for description in cursor.description]
+
+        alerts = [
+            dict(zip(columns, row))
+            for row in cursor.fetchall()
+        ]
+
+        return alerts
+
+    finally:
+        connection.close()
+def get_all_events():
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.execute("""
+            SELECT id, timestamp, hostname, process,
+                   pid, event_type, username, source_ip,
+                   port, raw
+            FROM events
+            ORDER BY id DESC
+        """)
+
+        columns = [description[0] for description in cursor.description]
+
+        events = [
+            dict(zip(columns, row))
+            for row in cursor.fetchall()
+        ]
+
+        return events
+
+    finally:
+        connection.close()      
