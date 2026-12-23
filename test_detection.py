@@ -116,3 +116,52 @@ def test_detection_with_parsed_events():
     assert len(alerts) == 1
     assert alerts[0]["source_ip"] == "192.168.1.10"
     assert alerts[0]["failed_attempts"] == 3
+def test_same_source_ip_on_different_hosts_is_counted_separately():
+    events = [
+        {
+            "event_type": "login_failed",
+            "hostname": "ubuntu-lab",
+            "source_ip": "10.0.0.50"
+        },
+        {
+            "event_type": "login_failed",
+            "hostname": "ubuntu-lab",
+            "source_ip": "10.0.0.50"
+        },
+        {
+            "event_type": "login_failed",
+            "hostname": "kali-lab",
+            "source_ip": "10.0.0.50"
+        }
+    ]
+
+    alerts = detect_failed_logins(events)
+
+    # Neither host has reached the threshold of three.
+    assert len(alerts) == 0
+
+def test_alert_identifies_the_affected_host():
+    events = [
+        {
+            "event_type": "login_failed",
+            "hostname": "ubuntu-lab",
+            "source_ip": "10.0.0.50"
+        }
+        for _ in range(3)
+    ]
+
+    events.extend([
+        {
+            "event_type": "login_failed",
+            "hostname": "kali-lab",
+            "source_ip": "10.0.0.50"
+        }
+        for _ in range(2)
+    ])
+
+    alerts = detect_failed_logins(events)
+
+    assert len(alerts) == 1
+    assert alerts[0]["hostname"] == "ubuntu-lab"
+    assert alerts[0]["source_ip"] == "10.0.0.50"
+    assert alerts[0]["failed_attempts"] == 3
