@@ -1,16 +1,109 @@
-# React + Vite
+# TraceForge Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Security Operations Dashboard
 
-Currently, two official plugins are available:
+The TraceForge frontend is a React-based dashboard designed to display security events and alerts collected by the TraceForge backend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+It provides a central interface for monitoring authentication activity, reviewing detected threats, and exploring security data.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Security monitoring overview.
+- Event and alert statistics.
+- Security event tables.
+- Brute-force alert monitoring.
+- Search and filtering.
+- Activity and severity visualizations.
+- Dashboard data refresh.
+- Dark SOC-inspired interface.
 
-## Expanding the ESLint configuration
+## Technology Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- Vite
+- JavaScript
+- CSS
+- ESLint
+
+## Requirements
+
+- Node.js
+- npm
+- TraceForge Flask backend
+
+## Installation
+
+From the TraceForge project root:
+
+```bash
+cd frontend
+npm install
+```
+
+## Running the Dashboard
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+**Important:** Start the Flask backend separately from the project root:
+
+```bash
+python3 -m backend.api
+```
+
+The backend runs at:
+
+`http://127.0.0.1:5000`
+
+The Vite development server proxies API requests to the backend.
+
+## Code Quality and Production Build
+
+Run ESLint:
+
+```bash
+npm run lint
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+## Project Structure
+
+```text
+frontend/
+├── public/
+├── src/
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
+```
+
+## Related Documentation
+
+For the complete project architecture, backend setup, detection logic, database design, and testing instructions, see the main [TraceForge README](../README.md).
+
+## Author
+
+**Mukisa Timothy**
+
+GitHub: [TimSolutionsEng](https://github.com/TimSolutionsEng)
+
+---
+
+*TraceForge — Built for learning and understanding defensive security operations.*
